@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photobooth Pro - Upgrade</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+    <h1>✨ Photobooth.io (Upgrade Version)</h1>
+    <p>Geser, perbesar, dan atur stiker sesukamu sebelum di-update/capture!</p>
+
+    <div class="container">
+        <div class="canvas-wrapper">
+            <div class="canvas-container">
+                <video id="webcam" width="640" height="480" autoplay playsinline style="display:none;"></video>
+                <canvas id="photobooth-canvas" width="640" height="480"></canvas>
+                <div id="fisheye-mask" class="fisheye-overlay"></div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <h3>1. Filter Kamera</h3>
+                <button onclick="applyFilter('normal')">Normal</button>
+                <button onclick="applyFilter('cowboy')">🤠 Cowboy</button>
+                <button onclick="applyFilter('aquarium')">🐟 Aquarium</button>
+                <button onclick="applyFilter('fisheye')">👁️ Fish Eye</button>
+            </div>
+
+            <div class="control-group">
+                <h3>2. Layout Frame (1 - 8)</h3>
+                <div class="grid-btn">
+                    <button onclick="setFrame(1)">F1</button>
+                    <button onclick="setFrame(2)">F2</button>
+                    <button onclick="setFrame(3)">F3</button>
+                    <button onclick="setFrame(4)">F4</button>
+                    <button onclick="setFrame(5)">F5</button>
+                    <button onclick="setFrame(6)">F6</button>
+                    <button onclick="setFrame(7)">F7</button>
+                    <button onclick="setFrame(8)">F8</button>
+                    <button onclick="removeFrame()" class="btn-danger" style="grid-column: span 4;">Hapus Frame</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>3. Tambah Stiker Default</h3>
+                <button onclick="addTextSticker('😎')">😎 Kacamata</button>
+                <button onclick="addTextSticker('👑')">👑 Mahkota</button>
+                <button onclick="addTextSticker('✨')">✨ Sparkle</button>
+            </div>
+
+            <div class="control-group">
+                <h3>4. Upload & Potong Stiker Custom</h3>
+                <label class="file-upload-label">
+                    + Upload Stiker
+                    <input type="file" id="upload-sticker" accept="image/*">
+                </label>
+            </div>
+
+            <div class="control-group" style="border-bottom: none;">
+                <button id="btn-capture" onclick="capturePhoto()">📸 Update & Simpan Foto</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="crop-modal">
+        <div class="img-container">
+            <img id="image-to-crop" src="" alt="Gambar untuk dipotong">
+        </div>
+        <div>
+            <button onclick="cropAndAdd()">✂️ Potong & Masukkan</button>
+            <button onclick="closeModal()" class="btn-danger">Batal</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+    
+    <script src="script.js" defer></script>
+</body>
+</html>
