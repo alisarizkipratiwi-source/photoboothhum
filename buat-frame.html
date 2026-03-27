@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Generator Frame Photobooth</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f3f4f6;
+            text-align: center;
+            padding: 20px;
+        }
+        h2 { color: #333; }
+        p { color: #555; margin-bottom: 30px; }
+        .frame-preview {
+            margin: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMUlEQVQ4T2NkYNgNwEg1gBhVQAMDY/z//x/Dk25iIBgNwwaDNwz+c4iXGUMD22AAAQA/KwcXw8g7LwAAAABJRU5ErkJggg=='); /* Pola kotak-kotak penanda transparan */
+        }
+    </style>
+</head>
+<body>
+
+    <h2>🖼️ Generator Frame Dummy</h2>
+    <p>Klik kanan pada gambar di bawah, pilih <strong>"Save image as..."</strong> dan simpan ke folder <strong>assets</strong> dengan nama <strong>frame-1.png</strong> sampai <strong>frame-8.png</strong></p>
+
+    <div id="frames-container"></div>
+
+    <script>
+        // Daftar 8 warna untuk 8 frame
+        const colors = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#06b6d4', '#3b82f6', '#a855f7', '#ec4899'];
+        const container = document.getElementById('frames-container');
+
+        colors.forEach((color, index) => {
+            // Buat canvas virtual
+            const canvas = document.createElement('canvas');
+            canvas.width = 640;
+            canvas.height = 480;
+            const ctx = canvas.getContext('2d');
+
+            // 1. Bagian tengah dibiarkan KOSONG/TRANSPARAN agar kamera terlihat
+
+            // 2. Buat Border / Bingkai luar
+            ctx.lineWidth = 40;
+            ctx.strokeStyle = color;
+            ctx.strokeRect(20, 20, 600, 440);
+
+            // 3. Buat pita di bagian bawah untuk tempat teks
+            ctx.fillStyle = color;
+            ctx.fillRect(20, 400, 600, 60);
+
+            // 4. Tambahkan teks hiasan
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 24px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText(`✨ PHOTOBOOTH FRAME ${index + 1} ✨`, 320, 438);
+
+            // Ubah canvas menjadi elemen gambar (<img>)
+            const img = document.createElement('img');
+            img.src = canvas.toDataURL('image/png');
+            img.className = 'frame-preview';
+            img.title = `Klik kanan -> Save as frame-${index + 1}.png`;
+            
+            container.appendChild(img);
+        });
+    </script>
+
+</body>
+</html>
