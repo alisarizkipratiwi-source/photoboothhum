@@ -1,0 +1,118 @@
+:root {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --bg: #1e1e2f;
+    --panel: #2a2a40;
+    --text: #f3f4f6;
+    --danger: #ef4444;
+    --success: #10b981;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+h1 { margin-bottom: 5px; }
+p { color: #9ca3af; margin-bottom: 25px; }
+
+.container {
+    display: flex;
+    gap: 20px;
+    max-width: 1200px;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.canvas-wrapper {
+    position: relative;
+}
+
+.canvas-container {
+    background-color: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    position: relative;
+}
+
+.controls {
+    background-color: var(--panel);
+    padding: 20px;
+    border-radius: 12px;
+    width: 350px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.control-group {
+    border-bottom: 1px solid #444;
+    padding-bottom: 15px;
+}
+
+.control-group h3 { margin: 0 0 10px 0; font-size: 16px; color: #a5b4fc; }
+
+button, .file-upload-label {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+    display: inline-block;
+    text-align: center;
+    margin: 2px;
+}
+
+button:hover, .file-upload-label:hover { background-color: var(--primary-hover); }
+
+.btn-danger { background-color: var(--danger); }
+.btn-danger:hover { background-color: #dc2626; }
+
+.grid-btn { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+
+input[type="file"] { display: none; }
+
+/* Tombol Capture Khusus */
+#btn-capture { background-color: var(--success); font-size: 16px; padding: 12px; font-weight: bold; width: 100%; }
+#btn-capture:hover { background-color: #059669; }
+
+/* Modal Cropper */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.img-container {
+    width: 80%; max-width: 500px; height: 60vh;
+    background: #fff; margin-bottom: 20px; border-radius: 8px; overflow: hidden;
+}
+
+#image-to-crop { max-width: 100%; }
+
+/* Overlay Fisheye */
+.fisheye-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.8) 100%);
+    pointer-events: none; /* Agar klik diteruskan ke canvas/stiker di bawahnya */
+    display: none;
+    z-index: 10;
+}
